@@ -211,12 +211,12 @@ export default function Courses() {
                 </div>
                 <div>
                   <Label>Professor</Label>
-                  <Select value={selectedTeacher} onValueChange={setSelectedTeacher}>
+                  <Select value={selectedTeacher || "none"} onValueChange={(val) => setSelectedTeacher(val === "none" ? "" : val)}>
                     <SelectTrigger>
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Nenhum</SelectItem>
+                      <SelectItem value="none">Nenhum</SelectItem>
                       {teachers?.map((teacher) => (
                         <SelectItem key={teacher.id} value={teacher.id}>
                           {teacher.full_name}
@@ -227,12 +227,12 @@ export default function Courses() {
                 </div>
                 <div>
                   <Label>Sala</Label>
-                  <Select value={selectedRoom} onValueChange={setSelectedRoom}>
+                  <Select value={selectedRoom || "none"} onValueChange={(val) => setSelectedRoom(val === "none" ? "" : val)}>
                     <SelectTrigger>
                       <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Nenhuma</SelectItem>
+                      <SelectItem value="none">Nenhuma</SelectItem>
                       {rooms?.map((room) => (
                         <SelectItem key={room.id} value={room.id}>
                           {room.name}
