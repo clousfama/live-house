@@ -121,8 +121,14 @@ export default function Auth() {
 
     toast({
       title: 'Conta criada!',
-      description: 'Sua conta foi criada com sucesso. Entre em contato com o administrador para receber acesso ao sistema.',
+      description: 'Sua conta foi criada com sucesso. Você já pode fazer login.',
     });
+    
+    // Auto login after signup
+    const { error: loginError } = await signIn(signUpForm.email, signUpForm.password);
+    if (!loginError) {
+      navigate('/', { replace: true });
+    }
   };
 
   const handleResetPassword = async (e: React.FormEvent) => {
