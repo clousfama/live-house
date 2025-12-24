@@ -10,9 +10,9 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-  const { user, loading, roleLoading, isStaff } = useAuth();
+  const { user, loading } = useAuth();
 
-  if (loading || roleLoading) {
+  if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -22,19 +22,6 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   if (!user) {
     return <Navigate to="/auth" replace />;
-  }
-
-  if (!isStaff) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-        <div className="text-center">
-          <h1 className="mb-2 text-2xl font-bold text-foreground">Acesso Restrito</h1>
-          <p className="mb-4 text-muted-foreground">
-            Você não tem permissão para acessar o sistema. Entre em contato com o administrador.
-          </p>
-        </div>
-      </div>
-    );
   }
 
   return (
