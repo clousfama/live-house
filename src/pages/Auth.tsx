@@ -8,8 +8,9 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { Music, Loader2, ArrowLeft } from 'lucide-react';
+import { Loader2, ArrowLeft } from 'lucide-react';
 import { z } from 'zod';
+import logo from '@/assets/logo.jpeg';
 
 const loginSchema = z.object({
   email: z.string().email('E-mail inválido'),
@@ -169,8 +170,8 @@ export default function Auth() {
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="space-y-4 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <Music className="h-7 w-7" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl">
+              <img src={logo} alt="Live House" className="h-full w-full object-cover" />
             </div>
             <div>
               <CardTitle className="text-2xl">Recuperar Senha</CardTitle>
@@ -213,9 +214,9 @@ export default function Auth() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="space-y-4 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Music className="h-7 w-7" />
+          <CardHeader className="space-y-4 text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl">
+              <img src={logo} alt="Live House" className="h-full w-full object-cover" />
           </div>
           <div>
             <CardTitle className="text-2xl">Live House</CardTitle>
